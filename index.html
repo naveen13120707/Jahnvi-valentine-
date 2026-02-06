@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Diary 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Poppins,Arial;background:#12000a;overflow:hidden}
+.page{width:100vw;height:100vh;position:absolute;background:linear-gradient(135deg,#ffd6e8,#ff7eb3,#b3005a);padding:24px;box-sizing:border-box;transform-origin:left;transition:transform .9s ease;border-radius:14px;overflow-y:auto}
+.page.flipped{transform:rotateY(-180deg)}
+h1,h2{text-align:center;color:#6b0033}
+p{font-size:18px;line-height:1.9;color:#4b0024}
+.cover{background:linear-gradient(135deg,#4b001f,#b3005a);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.instructions{background:linear-gradient(135deg,#fff,#ffd6e8)}
+.photo-page{padding:0;background:black}
+.photo-page img{width:100%;height:100%;object-fit:cover}
+.tap{position:fixed;bottom:16px;right:16px;background:#ff4d6d;color:#fff;padding:12px 20px;border-radius:40px}
+.float{position:fixed;pointer-events:none;animation:float 6s linear forwards}
+@keyframes float{from{transform:translateY(100vh);opacity:1}to{transform:translateY(-20vh);opacity:0}}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page instructions">
+<h2>How to Read 💕</h2>
+<p>Tap anywhere to flip pages slowly and feel every word.</p>
+</div>
+
+<div class="page cover">
+<h1>My Love Diary 💗</h1>
+<p>Every page is you.</p>
+</div>
+
+<div class="page">
+<h2>Happy Rose Day 🌹</h2>
+<p>You bloom in my life the way roses bloom in spring — softly, beautifully, forever.</p>
+</div>
+
+<div class="page">
+<h2>My Feelings 💖</h2>
+<p>You are my calm, my smile, and my favorite thought every night.</p>
+</div>
+
+<div class="page">
+<h2>Forever 💍</h2>
+<p>This diary ends here, but my love for you never will.</p>
+</div>
+
+<div class="tap">Tap ➜</div>
+
+<script>
+let pages=document.querySelectorAll('.page'),i=0;
+document.body.onclick=()=>{if(i<pages.length){pages[i].classList.add('flipped');i++;}}
+setInterval(()=>{
+ let e=document.createElement('div');
+ e.className='float';
+ e.innerText=Math.random()>.5?'💗':'🌹';
+ e.style.left=Math.random()*100+'vw';
+ e.style.fontSize=20+Math.random()*20+'px';
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
